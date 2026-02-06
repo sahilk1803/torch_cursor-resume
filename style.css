@@ -1,0 +1,111 @@
+/* ===============================
+   RESET
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   BASE PAGE
+================================ */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b0f1a;
+    color: #e8faff;
+    min-height: 100vh;
+}
+
+/* ===============================
+   HINT TEXT
+================================ */
+#hint {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 18px;
+    background: #111;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 14px;
+    z-index: 1000;
+}
+
+/* ===============================
+   RESUME LAYOUT
+================================ */
+.resume {
+    max-width: 900px;
+    margin: 120px auto;
+    padding: 20px;
+}
+
+.section {
+    margin-bottom: 80px;
+    padding: 30px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.section h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.section h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.section p,
+.section li {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* ===============================
+   DARK OVERLAY (FLASHLIGHT LOGIC)
+================================ */
+#dark-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+
+    /* default torch position */
+    --x: 50vw;
+    --y: 50vh;
+}
+
+/* when lights go off */
+body.dark #dark-overlay {
+    opacity: 1;
+
+    /* REAL FLASHLIGHT CUTOUT */
+    -webkit-mask-image: radial-gradient(
+        circle at var(--x) var(--y),
+        transparent 0px,
+        transparent 140px,
+        rgba(0,0,0,0.4) 180px,
+        black 240px
+    );
+
+    mask-image: radial-gradient(
+        circle at var(--x) var(--y),
+        transparent 0px,
+        transparent 140px,
+        rgba(0,0,0,0.4) 180px,
+        black 240px
+    );
+
+    /* THESE ARE REQUIRED */
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
